@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound includes d = 2. Dimension one and unequal local dimensions lie outside the stated domain.",
+      "clause": "dimension-and-ordered-bases",
+      "conclusion": "The same column label selects one vector on each side in each pair of bases used to evaluate the correlation.",
+      "definitions": "The four complex d-by-d matrices store the four ordered local bases as columns. Membership in Matrix.unitaryGroup gives orthonormal columns.",
+      "dependencies": "The basis data use Mathlib matrices and Fin d. The dimension guard appears in both universal claims.",
+      "hypotheses": "The state acts on the tensor product of two spaces of the same dimension. Separate unitary conditions apply to the two bases on each side.",
+      "nonvacuity": "The computational basis paired with the discrete Fourier basis gives an ordered MUB pair on each side for every allowed dimension.",
+      "quantifiers": "Both alternatives range over natural local dimensions d at least two. The fixed alternative also ranges over every setting of that dimension.",
+      "scope_and_credit": "The equal local dimensions and ordered labels follow Nandi’s bipartite setup in Sections I and II. The frozen manuscript makes the lower bound explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes i = j as well as i ≠ j. The claim guard d ≥ 2 makes the reciprocal meaningful.",
+      "clause": "mutual-unbiasedness",
+      "conclusion": "Each squared modulus equals the real value one divided by d, exactly as in the two juxtaposed README equalities.",
+      "definitions": "The entries of Aᴴ * A′ and Bᴴ * B′ are inter-basis inner products. Complex.normSq implements the squared absolute value.",
+      "dependencies": "The fields mubA and mubB refine the preceding four unitary fields. The score and supremum use this same setting type.",
+      "hypotheses": "The overlap is between the primed and unprimed orthonormal bases on the same side, with independent Alice and Bob data.",
+      "nonvacuity": "The Fourier matrix has all squared entry moduli equal to one divided by d, yielding a pair with the identity on either side.",
+      "quantifiers": "For each side and each pair of labels i and j in Fin d the squared overlap is required to take the same value.",
+      "scope_and_credit": "Nandi’s Eq. (1) gives the single-side condition. Applying it separately on the two sides is the frozen bipartite specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same formula applies to unnormalized positive semidefinite branches and gives zero at the zero operator.",
+      "clause": "two-basis-mutual-predictability",
+      "conclusion": "The primed and unprimed equal-label sums are added with coefficient one. This is the two-setting correlation in Eqs. (2)–(5).",
+      "definitions": "The product vector multiplies the Alice and Bob column entries. The conjugated dot product computes the expectation of X in that product vector.",
+      "dependencies": "The definition uses the ordered columns and finite sums of complex matrix-vector evaluations. No normalization by outcome probability enters this definition.",
+      "hypotheses": "For the positive semidefinite manuscript domain the expectation is real, so taking its real part in Lean gives the same value.",
+      "nonvacuity": "A unit vector projector onto a matching product basis vector supplies a valid trace-one test input for the score.",
+      "quantifiers": "Each summation ranges over every label in Fin d exactly once. The same label is used on both sides of each summand.",
+      "scope_and_credit": "Nandi’s Eqs. (2)–(5) supply the probability sum. The frozen formulation extends the same linear expression to positive semidefinite operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero branch all scores vanish. The nonempty set of settings then gives supremum zero.",
+      "clause": "supremum-over-settings",
+      "conclusion": "The optimized score is an upper envelope of the entire fixed-setting score. The target evaluates it separately for each argument.",
+      "definitions": "Lean’s indexed real supremum collects the fixed-setting scores over NandiMUB.Setting d.",
+      "dependencies": "I2max depends on the same I2 and Setting definitions used by claimFixed. Finite orthonormal product families bound the real score.",
+      "hypotheses": "The same unitary and overlap constraints define the set of settings for the input and for either output branch.",
+      "nonvacuity": "The identity and Fourier settings give a nonempty range. Each equal-label sum is at most the trace of the positive semidefinite input.",
+      "quantifiers": "For each operator and dimension the supremum ranges over all admissible settings of that same dimension.",
+      "scope_and_credit": "Section II discusses state-adapted bases. The precise supremum used here is the reading recorded by TrureTuring issue 13804.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient density matrices and zero Kraus operators are allowed. No strictly positive eigenvalue or outcome probability is assumed.",
+      "clause": "density-and-binary-instrument",
+      "conclusion": "The two alternatives test every such complete instrument. The branch map tensored with the identity makes the operation one-sided.",
+      "definitions": "Matrix.PosSemidef and trace one define the density matrix. A conjugate transpose multiplies each local Kraus matrix in the completeness condition.",
+      "dependencies": "The optimized claim repeats these same hypotheses in Target.lean lines 45–47. The branch definition provides Bob’s identity action.",
+      "hypotheses": "There is one Kraus matrix per outcome. The sum of E₁ᴴ * E₁ and E₂ᴴ * E₂ equals the local identity.",
+      "nonvacuity": "A trace-one product projector and the Kraus pair consisting of the identity and zero satisfy the antecedents.",
+      "quantifiers": "The density and instrument hypotheses apply to all inputs in each universal alternative. The matrices E₁ and E₂ have the same local dimension d.",
+      "scope_and_credit": "Nandi’s two-outcome specialization next to Eq. (10) acts on one subsystem. The displayed output convention places the Kraus matrix on the first factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite branch with trace zero is zero. Its score contributes zero and division by zero is avoided.",
+      "clause": "unnormalized-branches-and-weights",
+      "conclusion": "By linearity of the fixed score and positive homogeneity of its supremum, each unnormalized branch score equals its weighted conditional score when its probability is positive.",
+      "definitions": "Writing Kₖ for Eₖ tensored with the identity, the branch is KₖρKₖ†. Its trace is the probability and the conditional matrix is the branch divided by that trace.",
+      "dependencies": "Matrix.kronecker E 1 and conjugate transpose implement KₖρKₖ†. The Lean inequalities use the resulting scores directly, with probabilities already absorbed.",
+      "hypotheses": "Kraus completeness and input trace one imply that the two branch probabilities sum to one. Cyclicity gives each probability as Tr(ρKₖ†Kₖ).",
+      "nonvacuity": "For identity and zero Kraus matrices the branches have probabilities one and zero. The Lean branch expression covers both outcomes directly.",
+      "quantifiers": "For each of the two Kraus matrices the same branch rule is used. Every permitted density matrix gives two positive semidefinite branches.",
+      "scope_and_credit": "The normalized output after Nandi’s Eq. (10) motivates the trace of the branch. The paper prints Tr(ρKₖKₖ†) and writes 1 − p for the second weight. The frozen text uses the probability from the output trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero branch contributes zero, and the identity and zero Kraus pair makes the inequality an equality.",
+      "clause": "fixed-setting-inequality",
+      "conclusion": "The sum of the two branch values is at most the input value. Moving the branch terms to the other side gives the direction in Eq. (10).",
+      "definitions": "All three I2 calls use the very same setting parameter s, for the input and each of the two unnormalized branches.",
+      "dependencies": "This clause uses NandiMUB.I2 on the two NandiMUB.branch outputs and on the unchanged input with a single shared s.",
+      "hypotheses": "The input is positive semidefinite with trace one and the two Kraus matrices are jointly complete. The setting supplies both MUB pairs.",
+      "nonvacuity": "There are valid settings and instruments in dimension two, the first allowed dimension. The universal quantifiers apply to those inputs too.",
+      "quantifiers": "The fixed claim universally quantifies the allowed dimension, the measurement setting, the density matrix and both local Kraus matrices.",
+      "scope_and_credit": "Nandi supplies the monotonicity question and direction. The shared setting is the fixed-basis reading recorded in the TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a branch is zero its supremum is zero over the nonempty admissible settings. No choice of optimizing setting is required.",
+      "clause": "optimized-inequality",
+      "conclusion": "The sum of the two optimized branch scores is at most the optimized input score. This retains the non-increasing direction.",
+      "definitions": "There are three independent supremum evaluations, one on each branch and one on the input. Each uses the same admissible setting type.",
+      "dependencies": "The inequality depends on I2max and branch. Separate calls to I2max encode separate optimizations using the same score.",
+      "hypotheses": "The dimensions, positive-semidefinite trace-one state and two-operator completeness match the fixed alternative.",
+      "nonvacuity": "The sets of scores are nonempty and bounded above for all three operators. In dimension two the computational and Hadamard pair is admissible.",
+      "quantifiers": "The optimized claim universally quantifies the allowed dimension, the density matrix and both local Kraus matrices. Settings are bound inside I2max.",
+      "scope_and_credit": "Nandi poses the monotonicity conjecture. The branchwise supremum interpretation is fixed in TrureTuring issue 13804 and its dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A valid counterexample at any permitted dimension can refute a universal arm. Each arm needs a violation to refute the target.",
+      "clause": "target-disjunction",
+      "conclusion": "A proof establishes either universal arm. A disproof establishes the negation of the disjunction by refuting both arms.",
+      "definitions": "wishpool_target_prop unfolds to claimFixed ∨ claimOptimized. The README asks whether at least one of those two assertions holds.",
+      "dependencies": "The single registered proposition depends on the two preceding claims. The fixed TrureTuring result has the corresponding negated disjunction.",
+      "hypotheses": "Both arms use one-sided complete binary instruments on density matrices. The two arms differ in their treatment of measurement settings.",
+      "nonvacuity": "Upstream result applies to both arms using its recorded two-qubit input and instrument. The hypotheses have witnesses in the frozen domain.",
+      "quantifiers": "The disjunction combines two entire universally quantified propositions. The choice of alternative is outside all dimension and input quantifiers.",
+      "scope_and_credit": "Nandi posed the unnumbered conjecture in 2025. TrureTuring records the two readings and supplies the refutation. The Bell-state plot is numerical evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13fa39f96e7ec2097b914d1334a9f70a5fffeb7108e6bc3cb3fdfe070137b6cb",
+  "repository": "lean4human/L4H-20261210-041302-1A39-NandiMUBCorrelationBinaryLOCCMonotonicity",
+  "reviewer_operation": "site-review-IX2kdR_-sz5rmjBNAAma6Gb14nxd3sItU3XifXwXuBI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the complete frozen question, including dimensions and ordered bases, mutual unbiasedness, both scores, state and instrument hypotheses, branch probabilities, both complete universal inequalities and their disjunction. They account for the printed trace-order discrepancy after Eq. (10) and for zero-probability branches. The independent multipartite LBPS question in Section V has its own source coordinate.",
+  "source_digest": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70",
+  "target_id": "proposition"
+}

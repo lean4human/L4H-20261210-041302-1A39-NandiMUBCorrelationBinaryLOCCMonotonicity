@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a bipartite state of local dimension $d\\ge 2$, choose an ordered pair of orthonormal bases $(a,a')$ for Alice and $(b,b')$ for Bob. Write $s=(a,a',b,b')$ for the setting. For a positive semidefinite operator $X$ on $\\mathbb C^d\\otimes\\mathbb C^d$, define the two-basis mutual predictability and its supremum by",
+      "id": "dimension-and-ordered-bases",
+      "lean_fragment": "structure NandiMUB.Setting (d : ℕ) where\n  A : Matrix (Fin d) (Fin d) ℂ\n  A' : Matrix (Fin d) (Fin d) ℂ\n  B : Matrix (Fin d) (Fin d) ℂ\n  B' : Matrix (Fin d) (Fin d) ℂ\n  hA : A ∈ Matrix.unitaryGroup (Fin d) ℂ\n  hA' : A' ∈ Matrix.unitaryGroup (Fin d) ℂ\n  hB : B ∈ Matrix.unitaryGroup (Fin d) ℂ\n  hB' : B' ∈ Matrix.unitaryGroup (Fin d) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two bases on each side are mutually unbiased. For all $0\\le i,j<d$,\n\n$$\n|\\langle a_i,a'_j\\rangle|^2=|\\langle b_i,b'_j\\rangle|^2=1/d.\n$$",
+      "id": "mutual-unbiasedness",
+      "lean_fragment": "  mubA : ∀ i j, Complex.normSq ((Aᴴ * A') i j) = 1 / d\n  mubB : ∀ i j, Complex.normSq ((Bᴴ * B') i j) = 1 / d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nI_2^s(X)=\\sum_{i=0}^{d-1}\\langle a_i\\otimes b_i, X(a_i\\otimes b_i)\\rangle\n+\\sum_{i=0}^{d-1}\\langle a'_i\\otimes b'_i, X(a'_i\\otimes b'_i)\\rangle,\n\\qquad I_2^{\\max}(X)=\\sup_s I_2^s(X).\n$$",
+      "id": "two-basis-mutual-predictability",
+      "lean_fragment": "def NandiMUB.prodVec {d : ℕ} (X Y : Matrix (Fin d) (Fin d) ℂ)\n    (i : Fin d) : Fin d × Fin d → ℂ :=\n  fun x => X x.1 i * Y x.2 i\n\ndef NandiMUB.I2 {d : ℕ} (s : NandiMUB.Setting d)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  (∑ i, (star (NandiMUB.prodVec s.A s.B i) ⬝ᵥ (ρ *ᵥ NandiMUB.prodVec s.A s.B i)).re) +\n  (∑ i, (star (NandiMUB.prodVec s.A' s.B' i) ⬝ᵥ (ρ *ᵥ NandiMUB.prodVec s.A' s.B' i)).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_2^s(X)=\\sum_{i=0}^{d-1}\\langle a_i\\otimes b_i, X(a_i\\otimes b_i)\\rangle\n+\\sum_{i=0}^{d-1}\\langle a'_i\\otimes b'_i, X(a'_i\\otimes b'_i)\\rangle,\n\\qquad I_2^{\\max}(X)=\\sup_s I_2^s(X).",
+      "id": "supremum-over-settings",
+      "lean_fragment": "noncomputable def NandiMUB.I2max {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  ⨆ s : NandiMUB.Setting d, NandiMUB.I2 s ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ is positive semidefinite with $\\operatorname{Tr}(\\rho)=1$. The instrument has one Kraus operator per outcome, with $E_1,E_2\\in M_d(\\mathbb C)$ and $E_1^\\dagger E_1+E_2^\\dagger E_2=I_d$. Bob's system is acted on by the identity. For $k=1,2$ set",
+      "id": "density-and-binary-instrument",
+      "lean_fragment": "  ∀ (d : ℕ), 2 ≤ d → ∀ (s : NandiMUB.Setting d)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    (E₁ E₂ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → E₁ᴴ * E₁ + E₂ᴴ * E₂ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ is positive semidefinite with $\\operatorname{Tr}(\\rho)=1$. The instrument has one Kraus operator per outcome, with $E_1,E_2\\in M_d(\\mathbb C)$ and $E_1^\\dagger E_1+E_2^\\dagger E_2=I_d$. Bob's system is acted on by the identity. For $k=1,2$ set\n\n$$\n\\tau_k=(E_k\\otimes I_d)\\rho(E_k\\otimes I_d)^\\dagger,\\qquad\np_k=\\operatorname{Tr}(\\tau_k).\n$$\n\nFor $p_k>0$, the conditional state is $\\rho_k=\\tau_k/p_k$. Each expression in the branch sum equals $p_k$ times the corresponding expression on $\\rho_k$. This uses linearity for the fixed setting and positive homogeneity for the supremum. A branch with $p_k=0$ contributes zero.",
+      "id": "unnormalized-branches-and-weights",
+      "lean_fragment": "def NandiMUB.branch {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  Matrix.kronecker E 1 * ρ * (Matrix.kronecker E 1)ᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. **Fixed setting.** For every $d\\ge 2$, every setting $s$, every density matrix $\\rho$, and every such instrument, the same setting on the input and both branches satisfies\n\n$$\nI_2^s(\\tau_1)+I_2^s(\\tau_2)\\le I_2^s(\\rho).\n$$",
+      "id": "fixed-setting-inequality",
+      "lean_fragment": "def NandiMUB.claimFixed : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ (s : NandiMUB.Setting d)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    (E₁ E₂ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → E₁ᴴ * E₁ + E₂ᴴ * E₂ = 1 →\n      NandiMUB.I2 s (NandiMUB.branch E₁ ρ) + NandiMUB.I2 s (NandiMUB.branch E₂ ρ) ≤\n        NandiMUB.I2 s ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. **Supremum over settings.** For every $d\\ge 2$, every density matrix $\\rho$, and every such instrument, taking the supremum separately for the input and each branch gives\n\n$$\nI_2^{\\max}(\\tau_1)+I_2^{\\max}(\\tau_2)\\le I_2^{\\max}(\\rho).\n$$",
+      "id": "optimized-inequality",
+      "lean_fragment": "def NandiMUB.claimOptimized : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    (E₁ E₂ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → E₁ᴴ * E₁ + E₂ᴴ * E₂ = 1 →\n      NandiMUB.I2max (NandiMUB.branch E₁ ρ) + NandiMUB.I2max (NandiMUB.branch E₂ ρ) ≤\n        NandiMUB.I2max ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the binary-instrument case of Nandi’s LOCC conjecture, consider instruments acting on Alice's system with unnormalized output branches $\\tau_1,\\tau_2$. Does at least one of the following universal assertions hold?",
+      "id": "target-disjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop := NandiMUB.claimFixed ∨ NandiMUB.claimOptimized",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a1d800cfd896dd5c117066ffb85ef7aba1810a48",
+  "reading": {
+    "en": {
+      "contribution": "The fixed Lean target makes the two universal interpretations explicit and represents outcome-weighted scores by evaluating the unnormalized branches. The cited refutation covers both interpretations.",
+      "credit": "Sumit Nandi posed the unnumbered conjecture in Section II of arXiv:2509.24045v1 and reported a Bell-state numerical check. TrureTuring recorded both readings and supplied the pinned two-qubit refutation.",
+      "motivation": "Nandi uses equal-outcome probabilities in two pairs of mutually unbiased bases to detect bipartite entanglement. The conjecture asks whether that correlation can increase on average under a local binary measurement.",
+      "statement": "For a bipartite state of local dimension $d\\ge 2$, choose an ordered pair of orthonormal bases $(a,a')$ for Alice and $(b,b')$ for Bob. Write $s=(a,a',b,b')$ for the setting. For a positive semidefinite operator $X$ on $\\mathbb C^d\\otimes\\mathbb C^d$, define the two-basis mutual predictability and its supremum by\n\n$$\nI_2^s(X)=\\sum_{i=0}^{d-1}\\langle a_i\\otimes b_i, X(a_i\\otimes b_i)\\rangle\n+\\sum_{i=0}^{d-1}\\langle a'_i\\otimes b'_i, X(a'_i\\otimes b'_i)\\rangle,\n\\qquad I_2^{\\max}(X)=\\sup_s I_2^s(X).\n$$\n\nIn the binary-instrument case of Nandi’s LOCC conjecture, consider instruments acting on Alice's system with unnormalized output branches $\\tau_1,\\tau_2$. Does at least one of the following universal assertions hold?\n\n1. **Fixed setting.** For every $d\\ge 2$, every setting $s$, every density matrix $\\rho$, and every such instrument, the same setting on the input and both branches satisfies\n\n$$\nI_2^s(\\tau_1)+I_2^s(\\tau_2)\\le I_2^s(\\rho).\n$$\n\n2. **Supremum over settings.** For every $d\\ge 2$, every density matrix $\\rho$, and every such instrument, taking the supremum separately for the input and each branch gives\n\n$$\nI_2^{\\max}(\\tau_1)+I_2^{\\max}(\\tau_2)\\le I_2^{\\max}(\\rho).\n$$",
+      "title": "Nandi’s conjecture on LOCC monotonicity of the mutually unbiased bases correlation I₂ under binary local instruments"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确给出两个全称命题的析取，用未归一化分支上的取值表达概率加权。引用的反例覆盖两种读法。",
+      "credit": "Sumit Nandi 在 arXiv:2509.24045v1 第 II 节提出未编号猜想，并报告了针对 Bell 态的数值检验。TrureTuring 登记两种读法并给出固定版本的双量子比特否证。",
+      "motivation": "Nandi 用两组相互无偏基中的同标签联合概率检测双体纠缠。本题检验该相关量能否在二结果局域测量后平均增大。",
+      "statement": "设双体系统的局部维数为 $d\\ge 2$。为 Alice 选取一对带序的标准正交基 $(a,a')$，为 Bob 选取 $(b,b')$，记测量设置为 $s=(a,a',b,b')$。对 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的半正定算子 $X$，定义两组基下的相互可预测性及其对设置的上确界\n\n$$\nI_2^s(X)=\\sum_{i=0}^{d-1}\\langle a_i\\otimes b_i, X(a_i\\otimes b_i)\\rangle\n+\\sum_{i=0}^{d-1}\\langle a'_i\\otimes b'_i, X(a'_i\\otimes b'_i)\\rangle,\n\\qquad I_2^{\\max}(X)=\\sup_s I_2^s(X).\n$$\n\n在 Nandi 的 LOCC 猜想的二结果局域仪器情形中，仪器仅作用在 Alice 的系统上，记 $\\tau_1,\\tau_2$ 为未归一化的输出分支。以下两个全称命题是否至少有一个成立？\n\n1. **固定设置。** 对每个 $d\\ge 2$、每个设置 $s$、每个密度矩阵 $\\rho$ 以及每个这样的仪器，在输入和两个分支上使用相同设置时有\n\n$$\nI_2^s(\\tau_1)+I_2^s(\\tau_2)\\le I_2^s(\\rho).\n$$\n\n2. **对设置取上确界。** 对每个 $d\\ge 2$、每个密度矩阵 $\\rho$ 以及每个这样的仪器，分别对输入和两个分支取设置的上确界，所得值满足\n\n$$\nI_2^{\\max}(\\tau_1)+I_2^{\\max}(\\tau_2)\\le I_2^{\\max}(\\rho).\n$$",
+      "title": "Nandi 关于相互无偏基相关量 I₂ 在二结果局域仪器下的 LOCC 单调性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041302-1A39-NandiMUBCorrelationBinaryLOCCMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The claims include d = 2, singular density matrices and zero-probability outcomes. A positive semidefinite zero-trace branch is zero, so its contribution is zero.",
+    "correspondence": {
+      "conclusion": "The target is a disjunction of entire universal claims. Each asks whether the sum of its two branch scores is at most the corresponding input score.",
+      "correspondence": "The branch is KₖρKₖ† and the weight is its trace. The trace is Tr(ρKₖ†Kₖ) by cyclicity. Eq. (10) is expressed using the unnormalized branch scores.",
+      "definitions": "Eq. (1) defines mutual unbiasedness and Eqs. (2)–(5) give the paired equal-label sums. The frozen manuscript makes the fixed and separately optimized scores explicit.",
+      "hypotheses": "Both claims require equal local dimension d ≥ 2, an input density matrix, and two complete local Kraus operators on Alice with identity action on Bob.",
+      "reviewer": "site-review-IX2kdR_-sz5rmjBNAAma6Gb14nxd3sItU3XifXwXuBI",
+      "scope": "The review covers binary one-sided instruments in finite, equal local dimension, across the fixed and branchwise-supremum readings recorded by TrureTuring. Fig. 1 gives a Bell-state numerical check.",
+      "source_statement": "Nandi’s Section II, p. 2, poses the unnumbered LOCC conjecture and gives its binary-instrument inequality in Eq. (10). Section V on p. 6 restates the same assertion."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite complex matrices, positivity, Kronecker products and real suprema. The separate Solution.lean cites the fixed TrureTuring result.",
+    "domains": "The two subsystems use Fin d over the complex numbers. The density matrix is indexed by Fin d × Fin d. Scores and their suprema are real.",
+    "nonvacuity": "The identity and Fourier bases give admissible settings in every allowed dimension. An input product projector and the identity and zero Kraus operators meet the state and completeness hypotheses.",
+    "preparer": "site-publication-a1d800cfd896dd5c117066ffb85ef7aba1810a48",
+    "reviewer": "site-review-IX2kdR_-sz5rmjBNAAma6Gb14nxd3sItU3XifXwXuBI",
+    "source_sha256": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70",
+    "target_digest": "f580e04a8f4df3e2ceebc1d9a311a967a6ad9acc0e03deb9a55673bea4a17fd6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sumit Nandi"
+    ],
+    "locator": "arXiv:2509.24045v1, §II, p. 2, the unnumbered Conjecture “The quantity I₂ is monotonically non-increasing under LOCC operations,” with the definition in Eqs. (2)–(5) and the binary-instrument inequality in Eq. (10).",
+    "path": "README.md",
+    "prior_credit": "Sumit Nandi posed the conjecture in the cited preprint and reported a Bell-state numerical check in Fig. 1. TrureTuring records a two-qubit counterexample in the cited fixed declaration, covering both the fixed-setting and the supremum interpretations of the binary-instrument inequality.",
+    "revision": "a1d800cfd896dd5c117066ffb85ef7aba1810a48",
+    "sha256": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70"
+  },
+  "source_digest": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70",
+  "sources": {
+    "README.md": {
+      "sha256": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder Kronecker\n\nstructure NandiMUB.Setting (d : ℕ) where\n  A : Matrix (Fin d) (Fin d) ℂ\n  A' : Matrix (Fin d) (Fin d) ℂ\n  B : Matrix (Fin d) (Fin d) ℂ\n  B' : Matrix (Fin d) (Fin d) ℂ\n  hA : A ∈ Matrix.unitaryGroup (Fin d) ℂ\n  hA' : A' ∈ Matrix.unitaryGroup (Fin d) ℂ\n  hB : B ∈ Matrix.unitaryGroup (Fin d) ℂ\n  hB' : B' ∈ Matrix.unitaryGroup (Fin d) ℂ\n  mubA : ∀ i j, Complex.normSq ((Aᴴ * A') i j) = 1 / d\n  mubB : ∀ i j, Complex.normSq ((Bᴴ * B') i j) = 1 / d\n\ndef NandiMUB.prodVec {d : ℕ} (X Y : Matrix (Fin d) (Fin d) ℂ)\n    (i : Fin d) : Fin d × Fin d → ℂ :=\n  fun x => X x.1 i * Y x.2 i\n\ndef NandiMUB.I2 {d : ℕ} (s : NandiMUB.Setting d)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  (∑ i, (star (NandiMUB.prodVec s.A s.B i) ⬝ᵥ (ρ *ᵥ NandiMUB.prodVec s.A s.B i)).re) +\n  (∑ i, (star (NandiMUB.prodVec s.A' s.B' i) ⬝ᵥ (ρ *ᵥ NandiMUB.prodVec s.A' s.B' i)).re)\n\nnoncomputable def NandiMUB.I2max {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  ⨆ s : NandiMUB.Setting d, NandiMUB.I2 s ρ\n\ndef NandiMUB.branch {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  Matrix.kronecker E 1 * ρ * (Matrix.kronecker E 1)ᴴ\n\ndef NandiMUB.claimFixed : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ (s : NandiMUB.Setting d)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    (E₁ E₂ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → E₁ᴴ * E₁ + E₂ᴴ * E₂ = 1 →\n      NandiMUB.I2 s (NandiMUB.branch E₁ ρ) + NandiMUB.I2 s (NandiMUB.branch E₂ ρ) ≤\n        NandiMUB.I2 s ρ\n\ndef NandiMUB.claimOptimized : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    (E₁ E₂ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → E₁ᴴ * E₁ + E₂ᴴ * E₂ = 1 →\n      NandiMUB.I2max (NandiMUB.branch E₁ ρ) + NandiMUB.I2max (NandiMUB.branch E₂ ρ) ≤\n        NandiMUB.I2max ρ\n\ndef wishpool_target_prop : Prop := NandiMUB.claimFixed ∨ NandiMUB.claimOptimized\n",
+    "state": "preparing",
+    "target_digest": "f580e04a8f4df3e2ceebc1d9a311a967a6ad9acc0e03deb9a55673bea4a17fd6"
+  },
+  "target_id": "proposition"
+}
