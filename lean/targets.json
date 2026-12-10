@@ -24,6 +24,30 @@
           "value": "本题检验可分性判据中的两基相关量能否在局域测量下平均增大，涵盖测量基预先固定及每个状态各自优化测量基的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The claims include d = 2, singular density matrices and zero-probability outcomes. A positive semidefinite zero-trace branch is zero, so its contribution is zero.",
+        "correspondence": {
+          "conclusion": "The target is a disjunction of entire universal claims. Each asks whether the sum of its two branch scores is at most the corresponding input score.",
+          "correspondence": "The branch is KₖρKₖ† and the weight is its trace. The trace is Tr(ρKₖ†Kₖ) by cyclicity. Eq. (10) is expressed using the unnormalized branch scores.",
+          "definitions": "Eq. (1) defines mutual unbiasedness and Eqs. (2)–(5) give the paired equal-label sums. The frozen manuscript makes the fixed and separately optimized scores explicit.",
+          "hypotheses": "Both claims require equal local dimension d ≥ 2, an input density matrix, and two complete local Kraus operators on Alice with identity action on Bob.",
+          "reviewer": "site-review-IX2kdR_-sz5rmjBNAAma6Gb14nxd3sItU3XifXwXuBI",
+          "scope": "The review covers binary one-sided instruments in finite, equal local dimension, across the fixed and branchwise-supremum readings recorded by TrureTuring. Fig. 1 gives a Bell-state numerical check.",
+          "source_statement": "Nandi’s Section II, p. 2, poses the unnumbered LOCC conjecture and gives its binary-instrument inequality in Eq. (10). Section V on p. 6 restates the same assertion."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite complex matrices, positivity, Kronecker products and real suprema. The separate Solution.lean cites the fixed TrureTuring result.",
+        "domains": "The two subsystems use Fin d over the complex numbers. The density matrix is indexed by Fin d × Fin d. Scores and their suprema are real.",
+        "evidence": {
+          "audit_sha256": "af04eeffaa9730d54b20484a8d5f124ab2f770a62b5b7070c89720a50a0a7872",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13fa39f96e7ec2097b914d1334a9f70a5fffeb7108e6bc3cb3fdfe070137b6cb"
+        },
+        "nonvacuity": "The identity and Fourier bases give admissible settings in every allowed dimension. An input product projector and the identity and zero Kraus operators meet the state and completeness hypotheses.",
+        "preparer": "site-publication-a1d800cfd896dd5c117066ffb85ef7aba1810a48",
+        "reviewer": "site-review-IX2kdR_-sz5rmjBNAAma6Gb14nxd3sItU3XifXwXuBI",
+        "source_sha256": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70",
+        "target_digest": "f580e04a8f4df3e2ceebc1d9a311a967a6ad9acc0e03deb9a55673bea4a17fd6"
+      },
       "source": {
         "authors": [
           "Sumit Nandi"
@@ -34,7 +58,7 @@
         "revision": "a1d800cfd896dd5c117066ffb85ef7aba1810a48",
         "sha256": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f580e04a8f4df3e2ceebc1d9a311a967a6ad9acc0e03deb9a55673bea4a17fd6"
     }
   }
