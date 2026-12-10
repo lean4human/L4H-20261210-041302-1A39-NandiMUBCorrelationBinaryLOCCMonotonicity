@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041302-1A39-NandiMUBCorrelationBinaryLOCCMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a bipartite state of local dimension $d\\ge 2$, choose an ordered pair of orthonormal bases $(a,a')$ for Alice and $(b,b')$ for Bob. Write $s=(a,a',b,b')$ for the setting. For a positive semidefinite operator $X$ on $\\mathbb C^d\\otimes\\mathbb C^d$, define the two-basis mutual predictability and its supremum by\n\n$$\nI_2^s(X)=\\sum_{i=0}^{d-1}\\langle a_i\\otimes b_i, X(a_i\\otimes b_i)\\rangle\n+\\sum_{i=0}^{d-1}\\langle a'_i\\otimes b'_i, X(a'_i\\otimes b'_i)\\rangle,\n\\qquad I_2^{\\max}(X)=\\sup_s I_2^s(X).\n$$\n\nIn the binary-instrument case of Nandi’s LOCC conjecture, consider instruments acting on Alice's system with unnormalized output branches $\\tau_1,\\tau_2$. Does at least one of the following universal assertions hold?\n\n1. **Fixed setting.** For every $d\\ge 2$, every setting $s$, every density matrix $\\rho$, and every such instrument, the same setting on the input and both branches satisfies\n\n$$\nI_2^s(\\tau_1)+I_2^s(\\tau_2)\\le I_2^s(\\rho).\n$$\n\n2. **Supremum over settings.** For every $d\\ge 2$, every density matrix $\\rho$, and every such instrument, taking the supremum separately for the input and each branch gives\n\n$$\nI_2^{\\max}(\\tau_1)+I_2^{\\max}(\\tau_2)\\le I_2^{\\max}(\\rho).\n$$",
+          "title": "Nandi’s conjecture on LOCC monotonicity of the mutually unbiased bases correlation I₂ under binary local instruments",
+          "value": "This tests whether the two-basis correlation used in a separability criterion can increase on average under a local measurement, both with prescribed bases and when the bases can be optimized for each state."
+        },
+        "zh": {
+          "statement": "设双体系统的局部维数为 $d\\ge 2$。为 Alice 选取一对带序的标准正交基 $(a,a')$，为 Bob 选取 $(b,b')$，记测量设置为 $s=(a,a',b,b')$。对 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的半正定算子 $X$，定义两组基下的相互可预测性及其对设置的上确界\n\n$$\nI_2^s(X)=\\sum_{i=0}^{d-1}\\langle a_i\\otimes b_i, X(a_i\\otimes b_i)\\rangle\n+\\sum_{i=0}^{d-1}\\langle a'_i\\otimes b'_i, X(a'_i\\otimes b'_i)\\rangle,\n\\qquad I_2^{\\max}(X)=\\sup_s I_2^s(X).\n$$\n\n在 Nandi 的 LOCC 猜想的二结果局域仪器情形中，仪器仅作用在 Alice 的系统上，记 $\\tau_1,\\tau_2$ 为未归一化的输出分支。以下两个全称命题是否至少有一个成立？\n\n1. **固定设置。** 对每个 $d\\ge 2$、每个设置 $s$、每个密度矩阵 $\\rho$ 以及每个这样的仪器，在输入和两个分支上使用相同设置时有\n\n$$\nI_2^s(\\tau_1)+I_2^s(\\tau_2)\\le I_2^s(\\rho).\n$$\n\n2. **对设置取上确界。** 对每个 $d\\ge 2$、每个密度矩阵 $\\rho$ 以及每个这样的仪器，分别对输入和两个分支取设置的上确界，所得值满足\n\n$$\nI_2^{\\max}(\\tau_1)+I_2^{\\max}(\\tau_2)\\le I_2^{\\max}(\\rho).\n$$",
+          "title": "Nandi 关于相互无偏基相关量 I₂ 在二结果局域仪器下的 LOCC 单调性猜想",
+          "value": "本题检验可分性判据中的两基相关量能否在局域测量下平均增大，涵盖测量基预先固定及每个状态各自优化测量基的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sumit Nandi"
+        ],
+        "locator": "arXiv:2509.24045v1, §II, p. 2, the unnumbered Conjecture “The quantity I₂ is monotonically non-increasing under LOCC operations,” with the definition in Eqs. (2)–(5) and the binary-instrument inequality in Eq. (10).",
+        "path": "README.md",
+        "prior_credit": "Sumit Nandi posed the conjecture in the cited preprint and reported a Bell-state numerical check in Fig. 1. TrureTuring records a two-qubit counterexample in the cited fixed declaration, covering both the fixed-setting and the supremum interpretations of the binary-instrument inequality.",
+        "revision": "a1d800cfd896dd5c117066ffb85ef7aba1810a48",
+        "sha256": "3e51e9f6d3772e7863bda08cfc174d73ebabe4674af684ec664b71fb23b94a70"
+      },
+      "state": "preparing",
+      "target_digest": "f580e04a8f4df3e2ceebc1d9a311a967a6ad9acc0e03deb9a55673bea4a17fd6"
+    }
+  }
 }
